@@ -1,15 +1,53 @@
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;background:#e4e2de}
+html{scroll-behavior:smooth;background:#e4e3de}
 .pg{position:relative;width:100%;max-width:1512px;margin:0 auto;display:none}
-.pg img{display:block;width:100%;height:auto}
-.hs{position:absolute;display:block;border:0;background:transparent;cursor:pointer;border-radius:6px}
-.hs:focus-visible{outline:3px solid #3ddc91;outline-offset:2px}
+.pg>img{display:block;width:100%;height:auto}
+.hs{position:absolute;display:block;border:0;background:transparent;cursor:pointer;border-radius:6px;z-index:5}
+.hs:focus-visible,.card:focus-visible{outline:3px solid #3ddc91;outline-offset:2px}
 .anc{position:absolute;left:0;width:1px;height:1px}
 .d{display:block}
 @media (max-width:1099px){.d{display:none}.t{display:block;max-width:none}}
 @media (max-width:699px){.t{display:none}.m{display:block}}
+
+/* animated marquee */
+.mq{position:absolute;overflow:hidden;z-index:2}
+.mqi{height:100%;background-repeat:repeat-x;animation:mq var(--dur) linear infinite;will-change:transform}
+@keyframes mq{to{transform:translateX(var(--x))}}
+
+/* case study cards */
+.card{position:absolute;display:block;z-index:3;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;border-radius:4px}
+.card img{display:block;width:100%;height:100%;border-radius:inherit}
+.card:hover{transform:translateY(-10px) scale(1.012);box-shadow:0 22px 40px rgba(12,44,51,.28)}
+
+/* polaroids */
+.pol{position:absolute;z-index:3;transition:transform .4s cubic-bezier(.2,.8,.2,1),filter .4s;pointer-events:auto}
+.pol img{display:block;width:100%;height:100%}
+.pol:hover{transform:scale(1.08);filter:drop-shadow(0 24px 30px rgba(0,0,0,.4));z-index:4}
+
+/* swatch / type hover states */
+.hov{position:absolute;z-index:3;opacity:0;transition:opacity .3s;overflow:hidden}
+.hov img{display:block;width:100%;height:100%}
+.hov:hover,.hov.on{opacity:1}
+
+/* brand guidelines carousel */
+.car{position:absolute;z-index:3;overflow:hidden;background:#f1f0ed;touch-action:pan-y}
+.car img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}
+.car img.on{opacity:1}
+.car button{position:absolute;top:36%;width:9%;height:20%;border:0;background:transparent;cursor:pointer}
+.cprev{left:0}.cnext{right:0}
+
+/* landing page scroller */
+.vp{position:absolute;z-index:3;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.vpi{position:relative}
+.vpi>img{display:block;width:100%}
+.hero{position:absolute;left:0;width:100%;top:4.086%;aspect-ratio:2644/1426}
+.hero img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}
+.hero img.on{opacity:1}
+
+/* phone menu */
 .menu{position:fixed;inset:0;background:#0c2c33;display:none;flex-direction:column;justify-content:center;padding:40px;gap:28px;z-index:10;font:700 2.2rem/1.1 system-ui,sans-serif}
 .menu.open{display:flex}
 .menu a{color:#fff;text-decoration:none}
 .menu a:hover{color:#3ddc91}
 .menu .x{position:absolute;top:18px;right:22px;background:none;border:0;color:#3ddc91;font-size:3rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.mqi{animation:none}}
