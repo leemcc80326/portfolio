@@ -20,13 +20,14 @@ html{scroll-behavior:smooth;background:#e4e3de}
 .card:hover{transform:scale(1.025);box-shadow:0 22px 40px rgba(12,44,51,.28)}
 
 /* polaroids */
-.pol{position:absolute;z-index:3;transition:transform .4s cubic-bezier(.2,.8,.2,1),filter .4s;pointer-events:auto}
+.pol{display:block;cursor:pointer;position:absolute;z-index:3;transition:transform .4s cubic-bezier(.2,.8,.2,1),filter .4s;pointer-events:auto}
 .pol img{display:block;width:100%;height:100%}
 .pol:hover{transform:scale(1.08);filter:drop-shadow(0 24px 30px rgba(0,0,0,.4));z-index:4}
 
 /* swatch / type hover states */
-.hov{position:absolute;z-index:3;opacity:0;transition:opacity .7s ease-in-out;overflow:hidden}
-.hov img{display:block;width:100%;height:100%}
+.hov{position:absolute;z-index:3;opacity:0;overflow:hidden;cursor:default}
+.hov img{display:block;width:100%;height:100%;transform:translateY(10px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.hov:hover img,.hov.on img{transform:none}
 .hov:hover,.hov.on{opacity:1}
 
 /* brand guidelines carousel */
@@ -51,3 +52,9 @@ html{scroll-behavior:smooth;background:#e4e3de}
 .menu a:hover{color:#3ddc91}
 .menu .x{position:absolute;top:18px;right:22px;background:none;border:0;color:#3ddc91;font-size:3rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.mqi{animation:none}}
+.vid{position:absolute;z-index:3;object-fit:cover;background:#000}
+.nb{position:absolute;height:3px;border-radius:2px;z-index:6;pointer-events:none;opacity:0;transition:left .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.nb.act{background:#3ddc91}
+.nb.hv{background:#f6f1e7}
+.nb.hv.solo{background:#3ddc91}
+.nb.show{opacity:1}
